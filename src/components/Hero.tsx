@@ -21,19 +21,19 @@ export function Hero() {
             transition={{ duration: 0.6, ease: 'easeOut' }}
             className="lg:col-span-6 text-center lg:text-left"
           >
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#8857FF]/30 bg-[#8857FF]/10 px-4 py-1.5 text-xs font-semibold text-[#72E7FF]">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#8857FF]/30 bg-[#8857FF]/10 px-4 py-1.5 text-xs font-semibold text-[#8857FF] dark:text-[#72E7FF]">
               <Sparkles className="h-3.5 w-3.5" />
               <span>Your Business. Your Voice. Your Website.</span>
             </div>
 
-            <h1 className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.1]">
+            <h1 className="font-display text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-6xl leading-[1.1]">
               Your Business Deserves{' '}
               <span className="bg-gradient-to-r from-[#8857FF] via-[#45B8FF] to-[#72E7FF] bg-clip-text text-transparent">
                 Better Words.
               </span>
             </h1>
 
-            <p className="mt-6 text-lg leading-relaxed text-[#A5AEC3] max-w-xl mx-auto lg:mx-0">
+            <p className="mt-6 text-lg leading-relaxed text-slate-600 dark:text-[#A5AEC3] max-w-xl mx-auto lg:mx-0">
               Transform business ideas into persuasive, professional and website-ready content with
               intelligent AI-powered copywriting.
             </p>
@@ -49,7 +49,7 @@ export function Hero() {
 
               <a
                 href="#features"
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-7 py-3.5 text-base font-semibold text-white hover:bg-white/10 transition-all"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-7 py-3.5 text-base font-semibold text-slate-800 hover:bg-slate-100 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:bg-white/10 transition-all"
               >
                 Explore Features
               </a>

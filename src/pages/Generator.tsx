@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { History, Trash2 } from 'lucide-react';
+import { History, Trash2, MessageSquare } from 'lucide-react';
 import { BusinessForm } from '../components/BusinessForm';
 import { ContentEditor } from '../components/ContentEditor';
 import type {
@@ -129,17 +130,27 @@ export default function Generator() {
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        className="mb-8"
+        className="mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4"
       >
-        <h1 className="font-display text-3xl font-extrabold text-white sm:text-4xl">
-          AI Copy{' '}
-          <span className="bg-gradient-to-r from-[#8857FF] to-[#45B8FF] bg-clip-text text-transparent">
-            Generator
-          </span>
-        </h1>
-        <p className="mt-2 text-sm text-[#A5AEC3]">
-          Complete your business profile on the left and generate tailored, website-ready copy.
-        </p>
+        <div>
+          <h1 className="font-display text-3xl font-extrabold text-slate-900 dark:text-white sm:text-4xl">
+            AI Copy{' '}
+            <span className="bg-gradient-to-r from-[#8857FF] to-[#45B8FF] bg-clip-text text-transparent">
+              Generator
+            </span>
+          </h1>
+          <p className="mt-2 text-sm text-slate-600 dark:text-[#A5AEC3]">
+            Complete your business profile on the left and generate tailored, website-ready copy.
+          </p>
+        </div>
+
+        <Link
+          to="/contact"
+          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:border-[#8857FF]/50 dark:border-white/10 dark:bg-[#141B30]/80 dark:text-[#72E7FF] transition-colors self-start sm:self-auto"
+        >
+          <MessageSquare className="h-3.5 w-3.5" />
+          Need Custom Copy? Contact Our Team
+        </Link>
       </motion.div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -169,16 +180,18 @@ export default function Generator() {
 
       {/* Generation History */}
       {history.length > 0 && (
-        <section className="mt-12 rounded-2xl border border-white/10 bg-[#141B30]/70 p-6">
+        <section className="mt-12 rounded-2xl border border-slate-200 bg-white dark:border-white/10 dark:bg-[#141B30]/70 p-6 shadow-sm dark:shadow-none">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
-              <History className="h-4 w-4 text-[#72E7FF]" />
-              <h2 className="font-display text-base font-bold text-white">Recent Generations</h2>
+              <History className="h-4 w-4 text-[#8857FF] dark:text-[#72E7FF]" />
+              <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">
+                Recent Generations
+              </h2>
             </div>
             <button
               type="button"
               onClick={() => setHistory([])}
-              className="inline-flex items-center gap-1 text-xs text-[#A5AEC3] hover:text-red-300 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-red-600 dark:text-[#A5AEC3] dark:hover:text-red-300 transition-colors cursor-pointer"
             >
               <Trash2 className="h-3.5 w-3.5" />
               Clear History
@@ -190,13 +203,15 @@ export default function Generator() {
                 key={item.id}
                 type="button"
                 onClick={() => setCopy(item.copy)}
-                className="rounded-xl border border-white/10 bg-[#080B16]/70 p-3.5 text-left hover:border-[#8857FF]/50 transition-all cursor-pointer"
+                className="rounded-xl border border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-[#080B16]/70 p-3.5 text-left hover:border-[#8857FF]/50 transition-all cursor-pointer"
               >
-                <div className="font-semibold text-sm text-white truncate">{item.businessName}</div>
-                <div className="mt-1 text-xs text-[#A5AEC3]">
+                <div className="font-semibold text-sm text-slate-900 dark:text-white truncate">
+                  {item.businessName}
+                </div>
+                <div className="mt-1 text-xs text-slate-600 dark:text-[#A5AEC3]">
                   {item.category} &middot; {item.tone}
                 </div>
-                <div className="mt-1 text-[11px] text-[#72E7FF]">
+                <div className="mt-1 text-[11px] text-[#8857FF] dark:text-[#72E7FF]">
                   {new Date(item.timestamp).toLocaleDateString()}
                 </div>
               </button>

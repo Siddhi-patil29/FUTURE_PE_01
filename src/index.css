@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   :root {
@@ -24,6 +25,7 @@
     background-color: var(--bg-primary);
     color: var(--text-primary);
     overflow-x: hidden;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -31,25 +33,16 @@
   }
 }
 
-/* Subtle glassmorphism & glow utilities */
 .glass-panel {
-  background: rgba(20, 27, 48, 0.65);
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-html:not(.dark) .glass-panel {
-  background: rgba(255, 255, 255, 0.85);
   border: 1px solid rgba(15, 23, 42, 0.08);
 }
 
-.glow-violet {
-  box-shadow: 0 0 40px -10px rgba(136, 87, 255, 0.35);
-}
-
-.glow-blue {
-  box-shadow: 0 0 40px -10px rgba(69, 184, 255, 0.35);
+.dark .glass-panel {
+  background: rgba(20, 27, 48, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 @media (prefers-reduced-motion: reduce) {

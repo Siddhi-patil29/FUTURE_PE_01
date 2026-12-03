@@ -2,7 +2,7 @@
 <html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>COPYCRAFT AI — Your Business. Your Voice. Your Website.</title>
     <meta
@@ -15,8 +15,21 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('copycraft-theme');
+          var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+          if (saved === 'light' || (!saved && prefersLight)) {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-[#080B16] text-[#F8FAFC] antialiased selection:bg-[#8857FF]/30 selection:text-[#72E7FF]">
+  <body class="antialiased selection:bg-[#8857FF]/30 selection:text-[#72E7FF]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

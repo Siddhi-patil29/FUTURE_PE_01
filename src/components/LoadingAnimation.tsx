@@ -13,13 +13,15 @@ export function LoadingAnimation({ label = 'Crafting your website copy...' }: { 
         <motion.div
           animate={{ scale: [1, 1.15, 1] }}
           transition={{ repeat: Infinity, duration: 1.6, ease: 'easeInOut' }}
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#8857FF]/30 to-[#45B8FF]/30 text-[#72E7FF]"
+          className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#8857FF]/25 to-[#45B8FF]/25 text-[#8857FF] dark:text-[#72E7FF]"
         >
           <Sparkles className="h-6 w-6" />
         </motion.div>
       </div>
-      <p className="mt-5 font-display text-base font-semibold text-white">{label}</p>
-      <p className="mt-1.5 text-xs text-[#A5AEC3]">
+      <p className="mt-5 font-display text-base font-semibold text-slate-900 dark:text-white">
+        {label}
+      </p>
+      <p className="mt-1.5 text-xs text-slate-600 dark:text-[#A5AEC3]">
         Analyzing business positioning, audience needs, and selected tone
       </p>
     </div>

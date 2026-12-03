@@ -5,6 +5,9 @@ export function useTheme() {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('copycraft-theme');
       if (saved === 'light' || saved === 'dark') return saved;
+      if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+        return 'light';
+      }
     }
     return 'dark';
   });

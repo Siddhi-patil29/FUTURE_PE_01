@@ -73,9 +73,10 @@ export function BusinessForm({
   };
 
   const inputClass =
-    'w-full rounded-xl border border-white/10 bg-[#080B16]/80 px-3.5 py-2.5 text-sm text-white placeholder-[#A5AEC3]/50 focus:border-[#8857FF] focus:outline-none focus:ring-1 focus:ring-[#8857FF] transition-colors';
+    'w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-[#8857FF] focus:outline-none focus:ring-1 focus:ring-[#8857FF] dark:border-white/10 dark:bg-[#080B16]/80 dark:text-white dark:placeholder-[#A5AEC3]/50 transition-colors';
 
-  const labelClass = 'block text-xs font-semibold uppercase tracking-wider text-[#A5AEC3] mb-1.5';
+  const labelClass =
+    'block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-[#A5AEC3] mb-1.5';
 
   return (
     <form
@@ -83,17 +84,21 @@ export function BusinessForm({
         e.preventDefault();
         onSubmit();
       }}
-      className="rounded-2xl border border-white/10 bg-[#141B30]/90 p-6 backdrop-blur-md space-y-5"
+      className="rounded-2xl border border-slate-200 bg-white dark:border-white/10 dark:bg-[#141B30]/90 p-6 shadow-sm dark:shadow-none backdrop-blur-md space-y-5"
     >
-      <div className="flex items-center justify-between border-b border-white/10 pb-4">
+      <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-4">
         <div>
-          <h2 className="font-display text-lg font-bold text-white">Business Profile</h2>
-          <p className="text-xs text-[#A5AEC3]">Tell us about your business to craft tailored copy</p>
+          <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+            Business Profile
+          </h2>
+          <p className="text-xs text-slate-500 dark:text-[#A5AEC3]">
+            Tell us about your business to craft tailored copy
+          </p>
         </div>
         <button
           type="button"
           onClick={onClear}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-[#A5AEC3] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-200 dark:border-white/10 dark:bg-white/5 dark:text-[#A5AEC3] dark:hover:text-white dark:hover:bg-white/10 transition-colors cursor-pointer"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           Clear
@@ -103,7 +108,7 @@ export function BusinessForm({
       {validationError && (
         <div
           role="alert"
-          className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-xs text-red-300"
+          className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-xs text-red-700 dark:text-red-300"
         >
           {validationError}
         </div>
@@ -136,7 +141,7 @@ export function BusinessForm({
             className={inputClass}
           >
             {CATEGORIES.map((cat) => (
-              <option key={cat} value={cat} className="bg-[#101629] text-white">
+              <option key={cat} value={cat} className="bg-white text-slate-900 dark:bg-[#101629] dark:text-white">
                 {cat}
               </option>
             ))}
@@ -248,8 +253,8 @@ export function BusinessForm({
                 aria-pressed={selected}
                 className={`rounded-xl border p-2.5 text-left transition-all cursor-pointer ${
                   selected
-                    ? 'border-[#8857FF] bg-[#8857FF]/20 text-white shadow-md shadow-[#8857FF]/20'
-                    : 'border-white/10 bg-[#080B16]/60 text-[#A5AEC3] hover:border-white/25 hover:text-white'
+                    ? 'border-[#8857FF] bg-[#8857FF]/15 text-slate-900 dark:bg-[#8857FF]/20 dark:text-white shadow-md shadow-[#8857FF]/15'
+                    : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 hover:text-slate-900 dark:border-white/10 dark:bg-[#080B16]/60 dark:text-[#A5AEC3] dark:hover:border-white/25 dark:hover:text-white'
                 }`}
               >
                 <div className="text-xs font-bold">{t.value}</div>
@@ -274,8 +279,8 @@ export function BusinessForm({
                 aria-pressed={active}
                 className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-all cursor-pointer ${
                   active
-                    ? 'border-[#45B8FF] bg-[#45B8FF]/20 text-[#72E7FF]'
-                    : 'border-white/10 bg-[#080B16]/60 text-[#A5AEC3] hover:text-white'
+                    ? 'border-[#45B8FF] bg-[#45B8FF]/15 text-[#0284C7] dark:bg-[#45B8FF]/20 dark:text-[#72E7FF]'
+                    : 'border-slate-200 bg-slate-50 text-slate-600 hover:text-slate-900 dark:border-white/10 dark:bg-[#080B16]/60 dark:text-[#A5AEC3] dark:hover:text-white'
                 }`}
               >
                 {opt}
