@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #F8FAFC;
+    --bg-secondary: #EEF2F6;
+    --bg-card: #FFFFFF;
+    --text-primary: #0F172A;
+    --text-muted: #475569;
+    --border-subtle: rgba(15, 23, 42, 0.1);
+  }
+
+  .dark {
+    --bg-primary: #080B16;
+    --bg-secondary: #101629;
+    --bg-card: #141B30;
+    --text-primary: #F8FAFC;
+    --text-muted: #A5AEC3;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Manrope', 'Inter', system-ui, sans-serif;
+  }
+}
+
+/* Subtle glassmorphism & glow utilities */
+.glass-panel {
+  background: rgba(20, 27, 48, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html:not(.dark) .glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.glow-violet {
+  box-shadow: 0 0 40px -10px rgba(136, 87, 255, 0.35);
+}
+
+.glow-blue {
+  box-shadow: 0 0 40px -10px rgba(69, 184, 255, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
