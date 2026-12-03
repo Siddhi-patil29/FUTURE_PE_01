@@ -1,5 +1,7 @@
 import { GoogleGenAI } from '@google/genai';
 
+const GEMINI_MODEL = 'gemini-3.5-flash-lite';
+
 interface VercelReq {
   method?: string;
   body?: {
@@ -26,15 +28,17 @@ export default async function handler(req: VercelReq, res: VercelRes) {
 
     const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey) {
+      console.error(`[api/generate] Missing GEMINI_API_KEY for model ${GEMINI_MODEL}`);
       return res.status(503).json({
         error:
           'GEMINI_API_KEY is not configured on the server. Add GEMINI_API_KEY in Vercel Project Settings -> Environment Variables and redeploy.',
+        model: GEMINI_MODEL,
       });
     }
 
     const ai = new GoogleGenAI({ apiKey });
     const response = await ai.models.generateContent({
-      model: 'gemini-3.8-flash',
+      model: GEMINI_MODEL,
       contents: prompt,
       config: {
         systemInstruction:
@@ -46,20 +50,24 @@ export default async function handler(req: VercelReq, res: VercelRes) {
     });
 
     if (!response.text) {
+      console.error(`[api/generate] Empty response from model ${GEMINI_MODEL}`);
       return res.status(502).json({
-        error: 'Gemini returned an empty response. Please try again.',
+        error: `Gemini (${GEMINI_MODEL}) returned an empty response. Please try again.`,
+        model: GEMINI_MODEL,
       });
     }
 
-    return res.status(200).json({ text: response.text });
+    return res.status(200).json({ text: response.text, model: GEMINI_MODEL });
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'AI generation failed';
+    console.error(`[api/generate] Error calling model ${GEMINI_MODEL}:`, message);
     const status = message.includes('429') || message.toLowerCase().includes('rate') ? 429 : 500;
     return res.status(status).json({
       error:
         status === 429
           ? 'AI rate limit reached. Please wait a moment and try again.'
-          : message,
+          : `[${GEMINI_MODEL}] ${message}`,
+      model: GEMINI_MODEL,
     });
   }
 }
