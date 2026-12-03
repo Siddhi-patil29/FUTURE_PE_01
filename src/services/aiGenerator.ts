@@ -5,6 +5,15 @@ import { SERVICES_PROMPT_TEMPLATE } from '../prompts/services';
 import { CTA_PROMPT_TEMPLATE } from '../prompts/cta';
 import { TONE_GUIDELINES, WHY_CHOOSE_US_PROMPT_TEMPLATE } from '../prompts/tone';
 
+function parseJsonResponse(raw: string): unknown {
+  const cleaned = raw
+    .trim()
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/i, '')
+    .trim();
+  return JSON.parse(cleaned);
+}
+
 function validateGeneratedCopy(data: unknown): GeneratedCopy {
   if (!data || typeof data !== 'object') {
     throw new Error('Invalid AI response format: expected a JSON object.');
@@ -75,7 +84,7 @@ Format each value as clean, readable, well-structured plain text with clear head
     throw new Error(payload.error || `Generation failed with status ${response.status}`);
   }
 
-  const parsed = JSON.parse(payload.text);
+  const parsed = parseJsonResponse(payload.text);
   return validateGeneratedCopy(parsed);
 }
 
@@ -123,7 +132,7 @@ Return a valid JSON object with a single key "${section}" containing the new cop
     throw new Error(payload.error || `Regeneration failed with status ${response.status}`);
   }
 
-  const parsed = JSON.parse(payload.text);
+  const parsed = parseJsonResponse(payload.text) as Record<string, unknown>;
   if (typeof parsed[section] !== 'string' || !parsed[section].trim()) {
     throw new Error(`Invalid regenerated content for section "${section}".`);
   }
